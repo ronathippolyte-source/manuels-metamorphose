@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manuels de Métamorphose</title>
+<meta name="claude:search" content="Bibliothèque de manuels de cours de Métamorphose pour un serveur de jeu de rôle Harry Potter. Les manuels s'ouvrent comme des livres anciens sur parchemin, avec des doubles pages à tourner au clic, au clavier ou au doigt. Premier manuel : Introduction à la Métamorphose, première année.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--desk:#2b1d14;--ink:#3a2814;--soft:#7a6240;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#120c08}}
+:root[data-theme="dark"]{--desk:#120c08}
+html{background:var(--desk);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--desk);color:#e6d3ae;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px}
+button{font:inherit;cursor:pointer}
+#lib{max-width:900px;margin:0 auto;padding:40px 20px;text-align:center}
+#lib h1{font-family:Cinzel,Georgia,serif;letter-spacing:.12em;font-size:clamp(24px,5vw,38px);margin:.2em 0}
+#lib p{opacity:.8;margin:0 0 32px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.bk{background:linear-gradient(135deg,#6b4423,#3d2410);border:1px solid #a9824f;border-left:10px solid #8a1f1f;color:#f0dfb8;padding:26px 14px;min-height:190px;border-radius:4px 8px 8px 4px;box-shadow:4px 6px 14px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.bk:hover{transform:translateY(-4px)}
+.bk b{font-family:Cinzel,Georgia,serif;font-size:16px;letter-spacing:.05em}
+.bk span{font-style:italic;opacity:.8}
+#msg{min-height:1.5em;margin-top:22px;font-style:italic;color:#d9b97a}
+#reader{max-width:1000px;margin:0 auto;padding:16px 12px 30px}
+#bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.btn{background:#4a3019;color:#f0dfb8;border:1px solid #a9824f;border-radius:6px;padding:8px 16px}
+.btn:disabled{opacity:.3;cursor:default}
+#spread{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 14px 40px rgba(0,0,0,.6);border-radius:6px;overflow:hidden;transition:opacity .25s}
+#spread.out{opacity:0}
+.pg{position:relative;min-height:min(76vh,640px);padding:30px 40px 50px;color:var(--ink);background:radial-gradient(ellipse at 30% 20%,#ecdcb9,#d9c196 70%,#c6a875);line-height:1.45;font-size:17px}
+.pg:first-child{box-shadow:inset -34px 0 38px -20px rgba(70,40,10,.5)}
+.pg:last-child{box-shadow:inset 34px 0 38px -20px rgba(70,40,10,.5)}
+.run{font-family:Cinzel,Georgia,serif;font-size:11px;letter-spacing:.2em;color:var(--soft);text-align:center;border-bottom:1px solid rgba(90,60,25,.3);padding-bottom:6px;margin-bottom:18px}
+.num{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--soft);font-size:14px}
+.pg h3{font-family:Cinzel,Georgia,serif;font-weight:500;font-size:17px;text-align:center;letter-spacing:.06em;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:8px 0;margin:0 12% 18px}
+.pg h3 small{display:block;font-family:"Cormorant Garamond",serif;font-size:16px;letter-spacing:0;margin-top:2px}
+.pg h4{text-align:center;font-weight:600;font-size:17px;margin:16px 0 8px}
+.pg h4::before{content:"◈ "}.pg h4::after{content:" ◈"}
+.pg p{margin:0 0 11px}
+.pg ul,.pg ol{padding:0;margin:0 0 12px;text-align:center}
+.pg ul{list-style:none}.pg li::before{content:"• "}
+.pg ol{list-style-position:inside}.pg ol li::before{content:""}
+.q{font-style:italic;font-size:15px;margin-top:14px}
+.meta{margin:6px 0 4px}
+.cover{height:100%;min-height:min(70vh,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.cover small{font-family:Cinzel,Georgia,serif;letter-spacing:.3em;color:var(--soft);font-size:12px}
+.cover h2{font-family:Cinzel,Georgia,serif;font-size:clamp(26px,4vw,38px);line-height:1.2;margin:8px 0}
+.cover i{font-size:22px}
+.orn{width:60%;height:1px;background:var(--soft);position:relative;margin:6px 0}
+.orn::after{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--soft);transform:translateX(-50%)}
+@media(max-width:759px){#spread{grid-template-columns:1fr}#spread .pg:nth-child(2){display:none}.pg{padding:26px 24px 50px}.pg:first-child{box-shadow:none}}
+</style>
+</head>
+<body>
+<section id="lib">
+  <h1>Bibliothèque de Métamorphose</h1>
+  <p>Choisis un manuel de cours et ouvre-le.</p>
+  <div class="shelf" id="shelf"></div>
+  <div id="msg" role="status"></div>
+</section>
+<section id="reader" hidden>
+  <div id="bar">
+    <button class="btn" id="back">← Bibliothèque</button>
+    <div>
+      <button class="btn" id="prev">←</button>
+      <button class="btn" id="next">→</button>
+    </div>
+  </div>
+  <div id="spread"></div>
+</section>
+<script>
+var BOOKS=[
+{id:"intro",title:"Introduction à la Métamorphose",year:"Première année",pages:[
+`<h3>❖ LA MÉTAMORPHOSE ❖<small>Introduction à l'art de la transformation</small></h3>
+<p class="meta">Discipline : Métamorphose<br>Niveau : Première année<br>Domaine : Transformation magique</p>
+<h4>Préambule</h4>
+<p>La Métamorphose est une branche de la magie permettant de modifier la forme, l'apparence ou la nature d'un être vivant ou d'un objet.</p>
+<p>Considérée comme l'une des disciplines magiques les plus complexes, elle exige une grande précision, une concentration soutenue et une connaissance approfondie de la matière.</p>
+<p>Contrairement aux charmes, qui modifient généralement les propriétés ou le comportement d'une cible, la Métamorphose intervient sur sa forme ou sa nature même.</p>
+<p>Son apprentissage débute par des transformations simples avant d'aborder des exercices plus complexes.</p>
+<p class="q">« Transformer la matière, c'est avant tout apprendre à la comprendre. »</p>`,
+`<h3>I — LES FONDEMENTS DE LA MÉTAMORPHOSE</h3>
+<p>La Métamorphose appartient aux anciennes branches de la pratique magique. Elle fait l'objet de nombreuses recherches consacrées aux transformations de la matière et du vivant.</p>
+<h4>Étymologie</h4>
+<p>Le terme Métamorphose provient du grec ancien :</p>
+<ul><li>Meta : changement, transformation.</li><li>Morphè : forme, apparence.</li></ul>
+<p>Il désigne ainsi le passage d'une forme à une autre.</p>
+<h4>Principes théoriques</h4>
+<p>La difficulté d'une transformation dépend de plusieurs facteurs, notamment du poids de la cible, de sa nature, de sa complexité et de la puissance magique du sorcier.</p>
+<p>Une transformation réussie exige une représentation mentale précise du résultat attendu.</p>
+<p>La Métamorphose ne laisse que peu de place à l'improvisation.</p>`,
+`<h3>II — LES QUATRE BRANCHES PRINCIPALES</h3>
+<p>La Métamorphose se divise en quatre grandes branches, chacune répondant à des principes particuliers.</p>
+<h4>Transformation</h4>
+<p>Modification d'un objet ou d'un être vivant en une autre forme. Exemple : transformer une allumette en aiguille.</p>
+<h4>Disparition</h4>
+<p>Art de faire disparaître une cible par un enchantement approprié.</p>
+<h4>Conjuration</h4>
+<p>Art de faire apparaître des objets ou certaines formes vivantes par la magie.</p>
+<h4>Démétamorphose</h4>
+<p>Branche permettant d'annuler une transformation et de restituer à la cible sa forme initiale.</p>
+<p>Ces quatre branches présentent des degrés de difficulté différents. Leur apprentissage doit respecter une progression rigoureuse, particulièrement lorsque la transformation concerne un être vivant.</p>`,
+`<h3>III — LES LIMITES DE LA TRANSFORMATION</h3>
+<p>La Métamorphose obéit à des lois fondamentales qui encadrent les possibilités de la transformation magique.</p>
+<h4>La loi de Gamp</h4>
+<p>La loi de Gamp sur la Métamorphose élémentaire comporte cinq exceptions principales.</p>
+<p>La nourriture constitue l'une de ces exceptions connues : elle ne peut être créée à partir de rien par la magie.</p>
+<p>Il est néanmoins possible de faire venir une nourriture existante, de la transformer ou d'en augmenter la quantité.</p>
+<h4>Les limites du sorcier</h4>
+<ul><li>La complexité de la cible.</li><li>La puissance magique du lanceur.</li><li>La précision de l'incantation.</li><li>La maîtrise de la gestuelle.</li><li>La concentration et la représentation mentale.</li></ul>
+<p>La magie permet de transformer la matière, mais elle ne permet pas de s'affranchir de toutes ses lois.</p>`,
+`<h3>IV — L'ART DE TRANSFORMER</h3>
+<p>Toute Métamorphose nécessite une préparation rigoureuse avant son exécution.</p>
+<h4>Les étapes fondamentales</h4>
+<ol><li>Observer attentivement la cible.</li><li>Identifier sa forme et ses propriétés.</li><li>Visualiser précisément le résultat attendu.</li><li>Effectuer la gestuelle adaptée.</li><li>Prononcer correctement l'incantation.</li><li>Maintenir sa concentration.</li><li>Examiner le résultat obtenu.</li></ol>
+<p>Une erreur peut entraîner une transformation incomplète, laissant subsister certaines caractéristiques de la forme initiale.</p>
+<p>Les premiers exercices doivent porter sur des objets inanimés et de petite taille.</p>
+<p>Toute transformation d'un être vivant nécessite des connaissances supplémentaires et l'autorisation du professeur.</p>
+<p>Il ne faut jamais tenter une Métamorphose dont on ignore les conséquences ou les moyens d'annulation.</p>`,
+`<h3>❖ ENSEIGNEMENT FINAL ❖<small>La rigueur au service de la transformation</small></h3>
+<p>La Métamorphose représente bien davantage qu'une simple modification de l'apparence. Elle exige du sorcier une compréhension approfondie de ce qu'il souhaite transformer.</p>
+<p>Chaque exercice développe sa précision, sa patience et sa capacité à représenter mentalement une nouvelle forme.</p>
+<p>Au cours de cette discipline, l'élève découvrira progressivement les possibilités de la transformation magique, mais également les lois et les responsabilités qui l'accompagnent.</p>
+<p>La véritable maîtrise ne réside pas dans la complexité d'une transformation, mais dans la capacité à l'exécuter avec justesse et à en comprendre les conséquences.</p>
+<p class="q">« Avant de donner une nouvelle forme à la matière, le sorcier doit apprendre à donner une forme précise à sa pensée. »</p>`]},
+{id:"phys",title:"Les modifications physiques",year:"Première année"},
+{id:"elem",title:"Les transformations élémentaires",year:"Première année"},
+{id:"lois",title:"Lois fondamentales de la Métamorphose",year:"Première année"}
+];
+var book=null,pos=0,$=function(i){return document.getElementById(i)};
+function per(){return matchMedia("(max-width:759px)").matches?1:2}
+function cover(b){return '<div class="cover"><small>MANUEL DE COURS</small><i>Métamorphose</i><h2>'+b.title+'</h2><i>'+b.year+'</i><div class="orn"></div><small>'+b.pages.length+' pages</small></div>'}
+function pageHtml(i){
+  if(i>book.pages.length)return '';
+  if(i===0)return cover(book);
+  return '<div class="run">MÉTAMORPHOSE · '+book.title.toUpperCase()+'</div>'+book.pages[i-1]+'<div class="num">– '+i+' –</div>';
+}
+function render(){
+  var n=per();pos-=pos%n;
+  var h='';for(var k=0;k<n;k++)h+='<div class="pg">'+pageHtml(pos+k)+'</div>';
+  $("spread").innerHTML=h;
+  $("prev").disabled=pos<=0;
+  $("next").disabled=pos+n>book.pages.length;
+}
+function turn(d){
+  var n=per(),np=pos+d*n;
+  if(np<0||np>book.pages.length)return;
+  var s=$("spread");s.classList.add("out");
+  setTimeout(function(){pos=np;render();s.classList.remove("out");window.scrollTo(0,0)},220);
+}
+function open(i){
+  var b=BOOKS[i];
+  if(!b.pages){$("msg").textContent="Ce manuel n'est pas encore dans la bibliothèque.";return}
+  book=b;pos=0;$("lib").hidden=true;$("reader").hidden=false;render();
+}
+BOOKS.forEach(function(b,i){
+  var e=document.createElement("button");e.className="bk";
+  e.innerHTML="<b>"+b.title+"</b><span>"+b.year+"</span>";
+  e.onclick=function(){open(i)};$("shelf").appendChild(e);
+});
+$("back").onclick=function(){$("reader").hidden=true;$("lib").hidden=false};
+$("prev").onclick=function(){turn(-1)};
+$("next").onclick=function(){turn(1)};
+document.addEventListener("keydown",function(e){
+  if($("reader").hidden)return;
+  if(e.key==="ArrowRight")turn(1);if(e.key==="ArrowLeft")turn(-1);
+});
+var sx=null;
+$("spread").addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+$("spread").addEventListener("touchend",function(e){
+  if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>50)turn(dx<0?1:-1);
+});
+addEventListener("resize",function(){if(book)render()});
+</script>
+</body>
+</html>
