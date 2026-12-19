@@ -4,23 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manuels de Métamorphose</title>
-<meta name="claude:search" content="Bibliothèque de manuels de cours de Métamorphose pour un serveur de jeu de rôle Harry Potter. Les manuels s'ouvrent comme des livres anciens sur parchemin, avec des doubles pages à tourner au clic, au clavier ou au doigt. Premier manuel : Introduction à la Métamorphose, première année.">
+<meta name="claude:search" content="Bibliothèque de manuels de cours de Métamorphose pour un serveur de jeu de rôle Harry Potter. On entre en poussant les portes animées d'une bibliothèque, puis on choisit un manuel sur une étagère en bois, rangé dans la section Métamorphose. Les manuels s'ouvrent comme des livres anciens sur parchemin, avec des doubles pages à tourner au clic, au clavier ou au doigt.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{--desk:#2b1d14;--ink:#3a2814;--soft:#7a6240;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--desk:#120c08}}
 :root[data-theme="dark"]{--desk:#120c08}
 html{background:var(--desk);scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100vh;background:var(--desk);color:#e6d3ae;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px}
+body{margin:0;min-height:100vh;background:var(--desk);color:#e6d3ae;font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;overflow-x:clip}
 button{font:inherit;cursor:pointer}
-#lib{max-width:900px;margin:0 auto;padding:40px 20px;text-align:center}
-#lib h1{font-family:Cinzel,Georgia,serif;letter-spacing:.12em;font-size:clamp(24px,5vw,38px);margin:.2em 0}
-#lib p{opacity:.8;margin:0 0 32px}
-.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
-.bk{background:linear-gradient(135deg,#6b4423,#3d2410);border:1px solid #a9824f;border-left:10px solid #8a1f1f;color:#f0dfb8;padding:26px 14px;min-height:190px;border-radius:4px 8px 8px 4px;box-shadow:4px 6px 14px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:center;gap:8px}
-.bk:hover{transform:translateY(-4px)}
-.bk b{font-family:Cinzel,Georgia,serif;font-size:16px;letter-spacing:.05em}
-.bk span{font-style:italic;opacity:.8}
+#gate{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.5vh,22px);padding:20px 16px;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 100%,#4a301a,#1a1009 55%,#0c0704)}
+#gate[hidden],#lib[hidden]{display:none}
+#gate h1,#lib h1{font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.08em;font-size:clamp(26px,5vw,44px);line-height:1.05;margin:0;color:#f0dfb8}
+#gate p{margin:0;font-style:italic;font-size:19px;color:#d9b97a}
+#gate h1,#gate p,#enter{transition:opacity .6s}
+#gate.open h1,#gate.open p,#gate.open #enter{opacity:0}
+.scene{position:relative;width:min(70vw,340px,42vh);aspect-ratio:3/4;cursor:pointer;transition:transform 1.5s cubic-bezier(.5,0,.7,.4),opacity .6s ease-in .9s}
+#gate.open .scene{transform:scale(4);opacity:0}
+.arch{position:absolute;inset:0;padding:9% 9% 0;border-radius:50% 50% 4px 4px/34% 34% 4px 4px;background:repeating-linear-gradient(0deg,#6e6457 0 26px,#574e44 26px 28px);box-shadow:0 24px 50px rgba(0,0,0,.7),inset 0 0 0 4px #4b433a}
+.hole{position:relative;height:100%;border-radius:50% 50% 0 0/30% 30% 0 0;overflow:hidden;perspective:800px;background:radial-gradient(ellipse at 50% 70%,#fff4cf,#f2c26a 35%,#8a5520 75%,#3a2210)}
+.door{position:absolute;top:0;bottom:0;width:50%;transition:transform 1.3s cubic-bezier(.6,0,.3,1);background:linear-gradient(#2b2520,#2b2520) 0 24%/100% 9px no-repeat,linear-gradient(#2b2520,#2b2520) 0 76%/100% 9px no-repeat,repeating-linear-gradient(90deg,#61391a 0 calc(25% - 2px),#2e1a0b calc(25% - 2px) 25%)}
+.door.l{left:0;transform-origin:0 50%;box-shadow:inset -10px 0 14px -6px rgba(0,0,0,.6)}
+.door.r{right:0;transform-origin:100% 50%;box-shadow:inset 10px 0 14px -6px rgba(0,0,0,.6)}
+.door::after{content:"";position:absolute;top:52%;width:22px;height:22px;border:4px solid #c9a24f;border-radius:50%;box-shadow:0 2px 3px rgba(0,0,0,.6)}
+.door.l::after{right:10px}.door.r::after{left:10px}
+#gate.open .door.l{transform:rotateY(-110deg)}
+#gate.open .door.r{transform:rotateY(110deg)}
+.lamp{position:absolute;top:40%;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,#fff3c0,#f3b44a 45%,rgba(243,180,74,0) 70%);box-shadow:0 0 30px 14px rgba(243,170,60,.35);animation:flick 2.4s infinite alternate}
+.lamp.l{left:-28px}.lamp.r{right:-28px}
+@keyframes flick{0%{opacity:.75;transform:scale(.92)}40%{opacity:1;transform:scale(1.05)}100%{opacity:.85;transform:scale(.97)}}
+.cta{background:linear-gradient(#e2c06c,#a87d2c);color:#2e1b08;border:0;border-radius:6px;padding:12px 26px;min-height:44px;font-family:Cinzel,Georgia,serif;font-weight:700;letter-spacing:.06em;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.cta:focus-visible,.btn:focus-visible{outline:2px solid #f0dfb8;outline-offset:3px}
+#lib{min-height:100vh;padding:20px 16px 40px;text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(255,190,100,.16),transparent 60%),repeating-linear-gradient(90deg,#2a1a0e 0 140px,#21140a 140px 146px);animation:fade .8s ease-out}
+@keyframes fade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+#lib .top{max-width:980px;margin:0 auto;display:flex}
+#lib h1{margin:12px 0 6px}
+#lib>p{margin:0 0 92px;font-style:italic;color:#d9b97a}
+.case{position:relative;max-width:980px;margin:0 auto;padding:16px 16px 0;background:#1a0f07;border:16px solid #5a3519;border-top-width:40px;border-radius:8px 8px 4px 4px;box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.8)}
+.plaque{position:absolute;top:-34px;left:50%;transform:translateX(-50%);padding:5px 22px;border-radius:4px;background:linear-gradient(#ecd184,#a9812f);color:#33200a;font:700 15px/1.2 Cinzel,Georgia,serif;letter-spacing:.08em;box-shadow:0 2px 6px rgba(0,0,0,.6);white-space:nowrap}
+.cdl{position:absolute;top:-96px;width:14px;height:56px;background:linear-gradient(90deg,#d9cba8,#f3ead2 50%,#bcae8c);border-radius:3px 3px 0 0}
+.cdl::before{content:"";position:absolute;left:50%;bottom:100%;width:12px;height:22px;margin-left:-6px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff8d8,#ffc24a 45%,#e66a10 80%);box-shadow:0 0 24px 10px rgba(255,180,70,.35);transform-origin:50% 100%;animation:flick 1.8s infinite alternate}
+.cdl.l{left:6%}.cdl.r{right:6%}
+.shelf{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:clamp(250px,42vh,330px);padding:0 4px;margin-bottom:16px;border-bottom:16px solid #6b4220;box-shadow:0 8px 10px -4px rgba(0,0,0,.6)}
+.shelf:last-child{margin-bottom:0}
+.end{flex:none;width:clamp(14px,3vw,22px);height:42%;background:linear-gradient(90deg,#4d4740,#7a7268);clip-path:polygon(0 0,100% 30%,100% 100%,0 100%)}
+.end.r{transform:scaleX(-1)}
+.sp{flex:none;writing-mode:vertical-rl;width:clamp(44px,9vw,66px);height:var(--h);padding:24px 4px;border:0;border-radius:3px 3px 1px 1px;color:#f3dfa6;font:600 clamp(11px,2.2vw,14px)/1.15 Cinzel,Georgia,serif;letter-spacing:.03em;text-align:center;background:linear-gradient(#c9a24f,#c9a24f) 0 10px/100% 3px no-repeat,linear-gradient(#c9a24f,#c9a24f) 0 16px/100% 2px no-repeat,linear-gradient(#c9a24f,#c9a24f) left 0 bottom 10px/100% 3px no-repeat,linear-gradient(#c9a24f,#c9a24f) left 0 bottom 16px/100% 2px no-repeat,linear-gradient(90deg,rgba(0,0,0,.45),rgba(255,255,255,.18) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.5)),var(--c);box-shadow:2px 0 4px rgba(0,0,0,.5);transition:transform .25s ease}
+.sp:hover,.sp:focus-visible{transform:translateY(-12px)}
+.sp:focus-visible{outline:2px solid #f0dfb8;outline-offset:2px}
+.sp.pull{transform:translateY(-36px) scale(1.06);transition:transform .4s ease}
+#cap{min-height:1.5em;margin:18px 0 0;font-style:italic;font-size:19px}
 #msg{min-height:1.5em;margin-top:22px;font-style:italic;color:#d9b97a}
 #reader{max-width:1000px;margin:0 auto;padding:16px 12px 30px}
 #bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
@@ -49,14 +82,23 @@ button{font:inherit;cursor:pointer}
 .cover i{font-size:22px}
 .orn{width:60%;height:1px;background:var(--soft);position:relative;margin:6px 0}
 .orn::after{content:"";position:absolute;left:50%;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--soft);transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:759px){#spread{grid-template-columns:1fr}#spread .pg:nth-child(2){display:none}.pg{padding:26px 24px 50px}.pg:first-child{box-shadow:none}}
 </style>
 </head>
 <body>
-<section id="lib">
-  <h1>Bibliothèque de Métamorphose</h1>
-  <p>Choisis un manuel de cours et ouvre-le.</p>
-  <div class="shelf" id="shelf"></div>
+<section id="gate">
+  <h1>Bibliothèque de cours</h1>
+  <p>Pousse les portes pour rejoindre les rayonnages.</p>
+  <div class="scene" id="scene" aria-hidden="true"><i class="lamp l"></i><i class="lamp r"></i><div class="arch"><div class="hole"><i class="door l"></i><i class="door r"></i></div></div></div>
+  <button class="cta" id="enter">Entrer dans la bibliothèque</button>
+</section>
+<section id="lib" hidden>
+  <div class="top"><button class="btn" id="leave">← Sortir</button></div>
+  <h1>Bibliothèque de cours</h1>
+  <p>Choisis un manuel sur l'étagère et ouvre-le.</p>
+  <div class="case"><i class="cdl l"></i><i class="cdl r"></i><div class="plaque">❖ Métamorphose ❖</div><div id="case"></div></div>
+  <div id="cap" aria-live="polite"></div>
   <div id="msg" role="status"></div>
 </section>
 <section id="reader" hidden>
@@ -302,11 +344,30 @@ function open(i){
   if(!b.pages){$("msg").textContent="Ce manuel n'est pas encore dans la bibliothèque.";return}
   book=b;pos=0;$("lib").hidden=true;$("reader").hidden=false;render();
 }
-BOOKS.forEach(function(b,i){
-  var e=document.createElement("button");e.className="bk";
-  e.innerHTML="<b>"+b.title+"</b><span>"+b.year+"</span>";
-  e.onclick=function(){open(i)};$("shelf").appendChild(e);
+var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#7a1f1f","#1f4a35","#23345e","#5a2d14","#4b2350","#6b5a1a"],HT=[92,84,98,88,95,86];
+function shelves(){
+  var r=[];
+  for(var s=0;s<BOOKS.length;s+=7)r.push('<div class="shelf"><i class="end"></i>'+BOOKS.slice(s,s+7).map(function(b,k){var i=s+k;return '<button class="sp" data-i="'+i+'" style="--c:'+COL[i%6]+';--h:'+HT[i%6]+'%">'+b.title+'</button>'}).join('')+'<i class="end r"></i></div>');
+  $("case").innerHTML=r.join('');
+}
+function cap(i){var b=BOOKS[i];$("cap").textContent=b.title+" · "+b.year+(b.pages?" · "+b.pages.length+" pages":"")}
+shelves();
+$("case").addEventListener("click",function(e){
+  var t=e.target.closest(".sp");if(!t)return;var i=+t.dataset.i;
+  if(!BOOKS[i].pages){open(i);return}
+  t.classList.add("pull");
+  setTimeout(function(){open(i);t.classList.remove("pull")},still?0:420);
 });
+$("case").addEventListener("mouseover",function(e){var t=e.target.closest(".sp");if(t)cap(+t.dataset.i)});
+$("case").addEventListener("focusin",function(e){var t=e.target.closest(".sp");if(t)cap(+t.dataset.i)});
+function enter(){
+  var g=$("gate");if(g.classList.contains("open"))return;
+  g.classList.add("open");
+  setTimeout(function(){g.hidden=true;$("lib").hidden=false;window.scrollTo(0,0)},still?0:1500);
+}
+$("enter").onclick=enter;$("scene").onclick=enter;
+$("leave").onclick=function(){$("lib").hidden=true;var g=$("gate");g.hidden=false;g.classList.remove("open")};
 $("back").onclick=function(){$("reader").hidden=true;$("lib").hidden=false};
 $("prev").onclick=function(){turn(-1)};
 $("next").onclick=function(){turn(1)};
